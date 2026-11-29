@@ -4,7 +4,7 @@ Lotería descentralizada en **Ethereum Sepolia** (red de prueba) construida con 
 
 Proyecto del curso de **Blockchain — Universidad de Antioquia**. Uso exclusivamente académico.
 
-**Integrantes:** [NOMBRE 1] · [NOMBRE 2] · [NOMBRE 3] · [NOMBRE 4]
+**Integrantes:** Ray Guao Bolaño · David Martinez · Juan Miguel Lopez
 
 ---
 
@@ -12,9 +12,9 @@ Proyecto del curso de **Blockchain — Universidad de Antioquia**. Uso exclusiva
 
 | Contrato | Dirección |
 |---|---|
-| LoteriaToken (AVL) | `[DIRECCIÓN TOKEN]` |
-| BoletoNFT (BAV) | `[DIRECCIÓN NFT]` |
-| Loteria | `[DIRECCIÓN LOTERIA]` |
+| LoteriaToken (AVL) | `0x303A814a52f8375636A788D81C77655193301FD6` |
+| BoletoNFT (BAV) | `0xB7A16c0BE8909e317951BEB0756E9Fb046edf4Db` |
+| Loteria | `0x39707A8b5504a7af5b7025038986aAd8693FBC34` |
 
 Se pueden consultar en [Sepolia Etherscan](https://sepolia.etherscan.io/).
 
@@ -82,7 +82,7 @@ npm install
 npm run dev
 ```
 
-Abrir **http://localhost:5173/** y conectar MetaMask.
+Abrir y conectar MetaMask.
 
 Las direcciones de los contratos están en `frontend/src/contracts.js`.
 
