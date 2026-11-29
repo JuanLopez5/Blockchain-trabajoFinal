@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#0a1117" />
+    <meta name="description" content="Lotería Avalancha · Grupo AVAX: lotería descentralizada ERC-20 y ERC-721 en Ethereum Sepolia" />
+    <title>Lotería Avalancha | Grupo AVAX · Blockchain UdeA</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet" />
+  </head>
+  <body>
+    <!-- Fondo decorativo: cordillera glaciar -->
+    <svg class="bg-glaciar" aria-hidden="true" viewBox="0 0 1440 1000" preserveAspectRatio="xMidYMax slice">
+      <defs>
+        <radialGradient id="cielo" cx="72%" cy="30%" r="55%"><stop offset="0" stop-color="#8fd6ec" stop-opacity=".26" /><stop offset="1" stop-color="#8fd6ec" stop-opacity="0" /></radialGradient>
+        <linearGradient id="fundido" x1="0" y1="0" x2="0" y2="1"><stop offset=".45" stop-color="#0a1117" stop-opacity="0" /><stop offset="1" stop-color="#0a1117" stop-opacity="1" /></linearGradient>
+      </defs>
+      <rect width="1440" height="1000" fill="url(#cielo)" />
+      <path d="M0 640 L170 520 L290 590 L430 470 L560 560 L700 440 L820 520 L930 430 L1060 300 L1180 410 L1300 350 L1440 450 L1440 1000 L0 1000 Z" fill="#1c2e3c" />
+      <path d="M1060 300 L1004 352 L1026 348 L1040 366 L1058 350 L1074 372 L1092 354 L1108 362 L1116 352 Z" fill="#dcecf3" fill-opacity=".5" />
+      <path d="M0 760 L140 680 L260 720 L400 610 L520 690 L660 600 L780 660 L900 560 L1010 470 L1080 410 L1160 470 L1250 430 L1360 520 L1440 500 L1440 1000 L0 1000 Z" fill="#233a4c" />
+      <path d="M1080 410 L1030 462 L1048 458 L1062 476 L1080 462 L1098 480 L1114 464 L1134 466 Z" fill="#dcecf3" fill-opacity=".32" />
+      <path d="M0 860 L180 790 L330 830 L480 760 L640 820 L820 750 L980 800 L1140 720 L1300 790 L1440 760 L1440 1000 L0 1000 Z" fill="#182734" />
+      <rect width="1440" height="1000" fill="url(#fundido)" />
+    </svg>
+
+    <div class="app-shell">
+      <header class="site-header">
+        <a class="wordmark" href="#inicio" aria-label="Inicio de la lotería">
+          <span class="wordmark-logo" aria-hidden="true">
+            <svg viewBox="0 0 44 22">
+              <path d="M0 22 L9 13 L14 16 L24 3 L32 11 L37 8 L44 14 L44 22 Z" fill="#8fd6ec" opacity=".45" />
+              <path d="M0 22 L7 17 L13 19 L24 9 L33 17 L44 15 L44 22 Z" fill="#8fd6ec" />
+              <path d="M24 3 L19.5 9.5 L22 8.5 L24 11 L26.5 8 L28.5 9.5 Z" fill="#eaf6fb" />
+            </svg>
+          </span>
+          <span class="wordmark-text"><strong>AVALANCHA</strong><small>Lotería · Grupo AVAX · UdeA</small></span>
+        </a>
+        <div class="header-actions">
+          <button class="btn btn-ghost" id="btnRefresh" type="button" disabled>Actualizar <span aria-hidden="true">↻</span></button>
+          <button class="btn btn-gold" id="btnConnect" type="button">Conectar MetaMask</button>
+        </div>
+      </header>
+
+      <main id="inicio">
+        <!-- Barra de estado: ronda, cuenta y progreso del sorteo -->
+        <section class="status-bar" aria-label="Estado de la sesión">
+          <div class="status-cell">
+            <span class="cell-label">RONDA</span>
+            <div class="round-line"><span class="round-dot" id="roundDot"></span><strong id="roundStatus">Sin consultar</strong></div>
+            <small id="roundHint">Conecta MetaMask para consultar</small>
+          </div>
+          <div class="status-cell status-account">
+            <span class="cell-label">CUENTA CONECTADA</span>
+            <code id="accountText">Conecta MetaMask para empezar</code>
+            <div class="badges">
+              <span class="badge badge-net" id="networkPill"><span class="status-dot"></span>Sepolia · sin conectar</span>
+              <span class="badge" id="roleBadge" hidden>Participante</span>
+            </div>
+          </div>
+          <div class="status-cell">
+            <span class="cell-label">SORTEO</span>
+            <strong class="draw-count"><span id="drawSold">—</span> <span class="muted-small">/ <span id="drawMin">—</span> boletos</span></strong>
+            <div class="progress"><div class="progress-fill" id="drawBar"></div></div>
+            <small id="faltantesSorteo">—</small>
+          </div>
+        </section>
+
+        <section class="intro">
+          <div class="intro-text">
+            <div class="eyebrow">ETHEREUM SEPOLIA · RED DE PRUEBA</div>
+            <h1>Lotería Avalancha.<br /><em>Tres contratos.</em></h1>
+            <p>Compra AVL con ETH de prueba, autoriza el pago, recibe tus boletos como NFT y participa en un sorteo en blockchain.</p>
+          </div>
+          <div class="facts">
+            <div class="fact"><span>Precio del token</span><strong id="factToken">—</strong></div>
+            <div class="fact"><span>Precio del boleto</span><strong id="factBoleto">—</strong></div>
+            <div class="fact"><span>Por compra</span><strong id="factCompra">—</strong></div>
+            <div class="fact"><span>Por participante</span><strong id="factParticipante">—</strong></div>
+          </div>
+        </section>
+
+        <section aria-labelledby="t1">
+          <h2 class="section-title" id="t1"><span>01</span>Estado en blockchain</h2>
+          <div class="stats-grid">
+            <article class="card stat"><span>Tu saldo ETH</span><strong id="ethBalance">—</strong><small>ETH de Sepolia</small></article>
+            <article class="card stat"><span>Tu saldo AVL</span><strong id="lotBalance">—</strong><small>Token ERC-20</small></article>
+            <article class="card stat"><span>Boletos vendidos</span><strong id="totalTickets">—</strong><small>NFTs ERC-721</small></article>
+            <article class="card stat stat-prize"><span>Premio acumulado</span><strong id="totalPrize">—</strong><small>Se paga al poseedor del NFT ganador</small></article>
+          </div>
+        </section>
+
+        <section aria-labelledby="t2" class="block">
+          <h2 class="section-title" id="t2"><span>02</span>Participa</h2>
+          <div class="steps-grid">
+            <article class="card step">
+              <div class="step-top"><span class="step-num step-num-gold">1</span><span class="tag">ETH → AVL</span></div>
+              <h3>Comprar AVL</h3>
+              <label for="cantidadLOT">Cantidad de AVL</label>
+              <input id="cantidadLOT" type="number" inputmode="numeric" value="25" min="1" max="100000" step="1" />
+              <p class="hint" id="ethPriceHint">Conecta MetaMask para ver el costo.</p>
+              <button class="btn btn-action" id="btnBuyLOT" type="button" disabled>Comprar AVL <span aria-hidden="true">↗</span></button>
+            </article>
+
+            <article class="card step">
+              <div class="step-top"><span class="step-num">2</span><span class="tag">approve</span></div>
+              <h3>Autorizar el pago</h3>
+              <label for="cantidadBoletos">Boletos a comprar</label>
+              <input id="cantidadBoletos" type="number" inputmode="numeric" value="1" min="1" max="3" step="1" />
+              <p class="hint" id="ticketPriceHint">Conecta MetaMask para ver el costo.</p>
+              <button class="btn btn-action" id="btnApprove" type="button" disabled>Autorizar AVL <span aria-hidden="true">↗</span></button>
+            </article>
+
+            <article class="card step">
+              <div class="step-top"><span class="step-num">3</span><span class="tag">AVL → NFT</span></div>
+              <h3>Comprar boletos</h3>
+              <div class="rows">
+                <div class="row"><span>Autorizado</span><strong id="allowance">—</strong></div>
+                <div class="row"><span>Costo</span><strong id="ticketCost">—</strong></div>
+                <div class="row"><span>Te quedan</span><strong id="disponibles">—</strong></div>
+              </div>
+              <button class="btn btn-action" id="btnBuyTickets" type="button" disabled>Comprar boletos <span aria-hidden="true">↗</span></button>
+            </article>
+          </div>
+
+          <div class="lower-grid">
+            <article class="card panel">
+              <div class="panel-header"><h3>Mis boletos</h3><span class="counter" id="myTicketsCount">0</span></div>
+              <div id="ticketsList" class="ticket-list"><p class="empty-state">Conecta MetaMask para consultar tus boletos.</p></div>
+            </article>
+
+            <article class="card panel draw-panel">
+              <div class="panel-header"><h3>Sorteo</h3><span class="admin-tag">SOLO ADMINISTRADOR</span></div>
+              <div class="row row-plain"><span>Boletos para habilitarlo</span><strong id="drawCount2">—</strong></div>
+              <div class="progress"><div class="progress-fill" id="drawBar2"></div></div>
+              <div class="results">
+                <div class="result"><span>Boleto ganador</span><strong id="winnerTicket">—</strong></div>
+                <div class="result"><span>Ganador</span><code id="winnerAddress">—</code></div>
+                <div class="result"><span>Premio pagado</span><strong id="paidPrize">—</strong></div>
+              </div>
+              <button class="btn btn-draw" id="btnDraw" type="button" disabled>Ejecutar sorteo <span aria-hidden="true">✦</span></button>
+              <p class="admin-note" id="adminNote">Conecta la cuenta administradora para habilitar el sorteo.</p>
+            </article>
+          </div>
+        </section>
+
+        <section aria-labelledby="t3" class="block">
+          <h2 class="section-title" id="t3"><span>03</span>Mejora del equipo</h2>
+          <article class="card improvement">
+            <div class="improvement-text">
+              <h3 id="mejoraTitulo">Mejora propia del equipo</h3>
+              <p id="mejoraDescripcion">Configura una función propia.</p>
+            </div>
+            <div class="improvement-action">
+              <p class="improvement-result" id="mejoraResultado">Pendiente de configuración.</p>
+              <button class="btn btn-action" id="btnMejora" type="button" disabled>Consultar <span aria-hidden="true">↗</span></button>
+            </div>
+          </article>
+        </section>
+      </main>
+
+      <footer>
+        <span>Laboratorio académico · Sepolia no tiene valor real · El sorteo no es seguro para dinero real · Una sola ronda</span>
+        <span class="contract-links"><a id="linkToken" target="_blank" rel="noopener noreferrer">LoteriaToken ↗</a><a id="linkNFT" target="_blank" rel="noopener noreferrer">BoletoNFT ↗</a><a id="linkLoteria" target="_blank" rel="noopener noreferrer">Loteria ↗</a></span>
+      </footer>
+    </div>
+    <div id="statusToast" class="toast" role="status" aria-live="polite" hidden><span id="toastMessage"></span><a id="toastLink" target="_blank" rel="noopener noreferrer" hidden>Ver transacción ↗</a><button id="closeToast" aria-label="Cerrar aviso" type="button">×</button></div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
